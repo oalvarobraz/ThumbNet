@@ -1,0 +1,9 @@
+torch
+torchvision
+pandas
+google-api-python-client
+requests
+python-dotenv
+tqdm
+opencv-python
+matplotlib
