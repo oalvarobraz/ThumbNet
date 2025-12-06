@@ -3,7 +3,7 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, random_split, Subset
 from data.dataset import ThumbnailDataset
-from models.model import ThumbNet
+from models.model import ThumbNetMultiTask
 from torchvision import transforms
 from tqdm import tqdm
 import pandas as pd
@@ -13,7 +13,6 @@ BATCH_SIZE = 32
 LR = 0.001
 EPOCHS = 10
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-DEVICE = "cpu"
 PATIENCE = 4
 
 def main():
@@ -62,8 +61,10 @@ def main():
 
     print(f"Dados carregados: {len(train_dataset)} treino, {len(val_dataset)} validação.")
 
-    model = ThumbNet(num_classes=4).to(DEVICE)
-    criterion = nn.CrossEntropyLoss()
+    model = ThumbNetMultiTask(num_classes=4).to(DEVICE)
+    
+    criterion_class = nn.CrossEntropyLoss()
+    criterion_views = nn.MSELoss()
     
     optimizer = optim.Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=LR)
 
@@ -77,40 +78,51 @@ def main():
         
         loop = tqdm(train_loader, desc=f"Época {epoch+1}/{EPOCHS} [Treino]")
         
-        for inputs, labels in loop:
-            inputs, labels = inputs.to(DEVICE), labels.to(DEVICE)
+        for inputs, labels, views in loop:
+            inputs, labels, views = inputs.to(DEVICE), labels.to(DEVICE), views.to(DEVICE)
 
             # Zero Grad
             optimizer.zero_grad()
             
             # Forward
-            outputs = model(inputs)
-            loss = criterion(outputs, labels)
+            pred_class, pred_views = model(inputs)
+
+            pred_views = pred_views.squeeze()
+            
+            loss_c = criterion_class(pred_class, labels)
+            loss_v = criterion_views(pred_views, views)
+
+            total_loss = loss_c + loss_v
             
             # Backward
-            loss.backward()
+            total_loss.backward()
             optimizer.step()
 
             # Métricas
-            train_loss += loss.item()
-            train_correct += (outputs.argmax(1) == labels).sum().item()
+            train_loss += total_loss.item()
+            train_correct += (pred_class.argmax(1) == labels).sum().item()
             
             # Atualiza barra de progresso
-            loop.set_postfix(loss=loss.item())
+            loop.set_postfix(loss=total_loss.item())
 
         model.eval()
         val_loss = 0.0
         val_correct = 0
         
         with torch.no_grad():
-            for inputs, labels in val_loader:
-                inputs, labels = inputs.to(DEVICE), labels.to(DEVICE)
+            for inputs, labels, views in val_loader:
+                inputs, labels, views = inputs.to(DEVICE), labels.to(DEVICE), views.to(DEVICE)
 
-                outputs = model(inputs)
-                loss = criterion(outputs, labels)
+                pred_class, pred_views = model(inputs)
+                pred_views = pred_views.squeeze()
+
+                loss_c = criterion_class(pred_class, labels)
+                loss_v = criterion_views(pred_views, views)
+
+                loss = loss_c + loss_v
 
                 val_loss += loss.item()
-                val_correct += (outputs.argmax(1) == labels).sum().item()
+                val_correct += (pred_class.argmax(1) == labels).sum().item()
 
  
         avg_train_loss = train_loss / len(train_loader)
@@ -122,7 +134,7 @@ def main():
         if acc_val > best_acc:
             best_acc = acc_val
             patience_counter = 0
-            torch.save(model.state_dict(), 'models/best_thumbnet.pth')
+            torch.save(model.state_dict(), 'models/best_thumbnet_multitask.pth')
             print(f" -> Modelo Salvo! Nova Best Acc: {best_acc:.2f}%")
         else:
             patience_counter += 1

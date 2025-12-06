@@ -2,7 +2,7 @@ import torch
 from PIL import Image
 from torchvision import transforms
 import matplotlib.pyplot as plt
-from models.model import ThumbNet
+from models.model import ThumbNetMultiTask
 import os
 import sys
 
@@ -14,13 +14,19 @@ CLASSES = [
 ]
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-DEVICE = "cpu"
-MODEL_PATH = "models/best_thumbnet.pth"
+MODEL_PATH = "models/best_thumbnet_multitask.pth"
 
+def format_views(number):
+    if number >= 1_000_000:
+        return f"{number/1_000_000:.1f}M"
+    elif number >= 1_000:
+        return f"{number/1_000:.0f}k"
+    else:
+        return str(int(number))
 
 def predict(image_path):
 
-    model = ThumbNet(len(CLASSES))
+    model = ThumbNetMultiTask(len(CLASSES))
 
     if os.path.exists(MODEL_PATH):
         model.load_state_dict(torch.load(MODEL_PATH, map_location=DEVICE))
@@ -49,28 +55,37 @@ def predict(image_path):
     image_tensor = image_tensor.unsqueeze(0).to(DEVICE)
 
     with torch.no_grad():
-        output = model(image_tensor)
+        pred_logits, pred_log_views = model(image_tensor)
 
-        probs = torch.nn.functional.softmax(output, dim=1)
-
+        probs = torch.nn.functional.softmax(pred_logits, dim=1)
         score, predicted_idx = torch.max(probs, 1)
         predicted_class = CLASSES[predicted_idx.item()]
         confidence = score.item() * 100
 
-    print(f"Arquivo: {os.path.basename(image_path)}")
-    print(f"Predição: {predicted_class}")
-    print(f"Confiança: {confidence:.2f}%")
+        log_val = pred_log_views.item()
+        predicted_views = 10 ** log_val
+        predicted_views = max(0, predicted_views)
 
-    print("\nDetalhes:")
-    for idx, prob in enumerate(probs[0]):
-        print(f"  {CLASSES[idx]}: {prob.item()*100:.2f}%")
+    views_formatted = format_views(predicted_views)
+    print(f"Categoria: {predicted_class} (Confiança: {confidence:.2f}%)")
+    print(f"Estimativa de Views: {int(predicted_views):,} ({views_formatted})")
+    print(f"Log Output (Raw): {log_val:.4f}")
+
+    print("\nProbabilidades por Classe:")
+    for i, prob in enumerate(probs[0]):
+        print(f"  {CLASSES[i]}: {prob.item()*100:.2f}%")
     
+    plt.figure(figsize=(8, 6))
     plt.imshow(image_original)
-    plt.title(f"Pred: {predicted_class} ({confidence:.1f}%)")
+    
+    title = f"Pred: {predicted_class} | Views: ~{views_formatted}"
+    plt.title(title, color='blue', fontsize=14, fontweight='bold')
     plt.axis('off')
-    output_filename = f"pred_result_{os.path.basename(image_path)}"
+    
+    output_filename = f"multitask_result_{os.path.basename(image_path)}"
     plt.savefig(output_filename)
-    print(f"\nImagem com resultado salva em: {output_filename}")
+    print(f"\nImagem salva em: {output_filename}")
+    plt.close()
 
 
 if __name__ == "__main__":
