@@ -1,13 +1,13 @@
 # 👁️ ThumbNet: YouTube Thumbnail Analytics
 
-> **Status:** Concluído ✅  
-> **Modelo:** ResNet18 (Multi-Task Learning)  
-> **Acurácia Final:** ~75% (Classificação)  
-> **Arquitetura:** Multi-Head Network (Classification + Regression)
+> **Status:** Completed ✅  
+> **Model:** ResNet18 (Multi-Task Learning)  
+> **Final Accuracy:** ~75% (Classification)  
+> **Architecture:** Multi-Head Network (Classification + Regression)
 
-O **ThumbNet** é um sistema de Visão Computacional que utiliza **Multi-Task Learning** para analisar thumbnails do YouTube, realizando simultaneamente classificação de categorias e estimativa de visualizações. O modelo simula a percepção humana ao avaliar miniatura: identificar o tópico instantaneamente e julgar o potencial de viralização.
+**ThumbNet** is a Computer Vision system that uses **Multi-Task Learning** to analyze YouTube thumbnails, simultaneously performing category classification and view-count estimation. The model mimics human perception when evaluating a thumbnail: instantly identifying the topic and judging its potential to go viral.
 
-Diferente de classificadores simples, o ThumbNet utiliza uma arquitetura **Multi-Head** compartilhando um backbone visual para duas tarefas simultâneas: determinar a categoria do vídeo e prever a quantidade de visualizações.
+Unlike simple classifiers, ThumbNet uses a **Multi-Head** architecture that shares a visual backbone across two simultaneous tasks: determining the video's category and predicting its number of views.
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-orange?style=for-the-badge&logo=pytorch&logoColor=white)
@@ -16,87 +16,87 @@ Diferente de classificadores simples, o ThumbNet utiliza uma arquitetura **Multi
 
 ---
 
-## 🗂️ Estrutura do Projeto
+## 🗂️ Project Structure
 
 ```text
 thumbnet-youtube-analytics/
 │
 ├── data/
-│   ├── raw/                            # Dataset bruto (gerenciado pelo downloader)
-│   └── samples/                        # Imagens para teste de inferência
+│   ├── raw/                            # Raw dataset (managed by the downloader)
+│   └── samples/                        # Images for inference testing
 │
-├── models/                             # Checkpoints dos modelos treinados (.pth)
+├── models/                             # Trained model checkpoints (.pth)
 │
 ├── notebooks/               
-│   └── 01_exploratory_analysis.ipynb   # Análise Exploratória de Dados (EDA)
+│   └── 01_exploratory_analysis.ipynb   # Exploratory Data Analysis (EDA)
 |
 ├── src/
 │   ├── data/
-│   │   ├── downloader.py               # Script de coleta multi-região
+│   │   ├── downloader.py               # Multi-region collection script
 │   │   └── dataset.py                  # Custom Dataset (Image, Label, Views)
 │   ├── models/
-│   │   └── model.py                    # Arquitetura ThumbNetMultiTask
-│   ├── train.py                        # Loop de treinamento
-│   └── predict.py                      # Script de inferência e visualização
+│   │   └── model.py                    # ThumbNetMultiTask architecture
+│   ├── train.py                        # Training loop
+│   └── predict.py                      # Inference and visualization script
 │
-├── requirements.txt                    # Dependências
+├── requirements.txt                    # Dependencies
 │
-└── README.md                           # Este arquivo
+└── README.md                           # This file
 ```
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Technologies Used
 
 ### 🔹 Deep Learning
 
-- **PyTorch:** Framework principal de Deep Learning
-- **Torchvision:** Transfer Learning e transformações de imagem
-- **ResNet18:** Backbone pré-treinado na ImageNet
+- **PyTorch:** Main Deep Learning framework
+- **Torchvision:** Transfer Learning and image transforms
+- **ResNet18:** Backbone pre-trained on ImageNet
 
 ### 🔹 Data Collection & Processing
 
-- **YouTube Data API v3:** Coleta automática de metadados e thumbnails
-- **Pillow:** Processamento de imagens
-- **Pandas:** Manipulação e análise de dados
+- **YouTube Data API v3:** Automatic collection of metadata and thumbnails
+- **Pillow:** Image processing
+- **Pandas:** Data manipulation and analysis
 
-### 🔹 Utilidades
+### 🔹 Utilities
 
-- **Python-dotenv:** Gerenciamento de credenciais
-- **Requests:** Downloads de imagens
-- **Matplotlib:** Visualizações
-
----
-
-## 🧠 Sobre o Projeto
-
-O **ThumbNet** explora o conceito de **Multi-Task Learning** (Aprendizado Multitarefa), onde um único modelo neural aprende a resolver múltiplas tarefas relacionadas simultaneamente, compartilhando representações visuais.
-
-### 🔹 Motivação
-
-Ao analisar uma thumbnail do YouTube, humanos fazem duas inferências automáticas:
-1. **"Que tipo de conteúdo é este?"** (Gaming, Sports, Music, Tech)
-2. **"Quão popular será?"** (Estimativa de visualizações baseada em qualidade visual)
-
-O ThumbNet replica esse comportamento com Deep Learning.
-
-### 🔹 Tarefas Simultâneas
-
-**1. Classificação (Classification Head)**
-- Determinar a categoria do vídeo entre 4 classes
-- Saída: Probabilidades softmax para cada categoria
-
-**2. Regressão (Regression Head)**
-- Predizer a estimativa de visualizações (escala logarítmica)
-- Saída: Valor numérico representando log(views)
+- **Python-dotenv:** Credentials management
+- **Requests:** Image downloads
+- **Matplotlib:** Visualizations
 
 ---
 
-## 🏗️ Arquitetura do Modelo
+## 🧠 About the Project
 
-O ThumbNet utiliza uma arquitetura **Multi-Head** (Duas Cabeças) com backbone compartilhado:
+**ThumbNet** explores the concept of **Multi-Task Learning**, where a single neural model learns to solve multiple related tasks simultaneously by sharing visual representations.
 
-### 🔹 Estrutura
+### 🔹 Motivation
+
+When looking at a YouTube thumbnail, humans make two automatic inferences:
+1. **"What kind of content is this?"** (Gaming, Sports, Music, Tech)
+2. **"How popular will it be?"** (View estimate based on visual quality)
+
+ThumbNet replicates this behavior with Deep Learning.
+
+### 🔹 Simultaneous Tasks
+
+**1. Classification (Classification Head)**
+- Determine the video's category among 4 classes
+- Output: Softmax probabilities for each category
+
+**2. Regression (Regression Head)**
+- Predict the estimated number of views (logarithmic scale)
+- Output: Numeric value representing log(views)
+
+---
+
+## 🏗️ Model Architecture
+
+ThumbNet uses a **Multi-Head** (Two-Headed) architecture with a shared backbone:
+
+### 🔹 Structure
 
 ```
                     ┌─────────────────────┐
@@ -124,11 +124,11 @@ O ThumbNet utiliza uma arquitetura **Multi-Head** (Duas Cabeças) com backbone c
        └─────────────────┘          └─────────────────┘
 ```
 
-### 🔹 Componentes
+### 🔹 Components
 
 **Backbone (Shared Features):**
-- ResNet18 pré-treinado na ImageNet
-- Feature extractor congelado inicialmente
+- ResNet18 pre-trained on ImageNet
+- Feature extractor initially frozen
 - Output: 512 features
 
 **Classification Head:**
@@ -145,145 +145,145 @@ O ThumbNet utiliza uma arquitetura **Multi-Head** (Duas Cabeças) com backbone c
 
 ## 📊 Dataset
 
-### 🔹 Estratégia de Coleta
+### 🔹 Collection Strategy
 
-O dataset foi construído para **evitar viés cultural e geográfico**, coletando thumbnails de múltiplas regiões:
+The dataset was built to **avoid cultural and geographic bias** by collecting thumbnails from multiple regions:
 
-**Regiões contempladas:**
-- 🇧🇷 Brasil (BR)
-- 🇺🇸 Estados Unidos (US)
-- 🇯🇵 Japão (JP)
-- 🇰🇷 Coreia do Sul (KR)
-- 🇩🇪 Alemanha (DE)
-- 🇷🇺 Rússia (RU)
-- Entre outros
+**Regions covered:**
+- 🇧🇷 Brazil (BR)
+- 🇺🇸 United States (US)
+- 🇯🇵 Japan (JP)
+- 🇰🇷 South Korea (KR)
+- 🇩🇪 Germany (DE)
+- 🇷🇺 Russia (RU)
+- Among others
 
 ### 🔹 Classes
 
-| Categoria | Descrição | Desafios |
+| Category | Description | Challenges |
 |-----------|-----------|----------|
-| 🎮 **Gaming** | Jogos e gameplay | Confusão com esportes digitais |
-| ⚽ **Sports** | Esportes reais | Distinção de FIFA/PES |
-| 🎵 **Music** | Videoclipes e performances | Variação visual alta |
-| 💻 **Tech** | Reviews e tutoriais | Sobreposição com outros tópicos |
+| 🎮 **Gaming** | Games and gameplay | Confusion with digital sports |
+| ⚽ **Sports** | Real sports | Distinguishing from FIFA/PES |
+| 🎵 **Music** | Music videos and performances | High visual variation |
+| 💻 **Tech** | Reviews and tutorials | Overlap with other topics |
 
-### 🔹 Limpeza de Dados
+### 🔹 Data Cleaning
 
-Pipeline automático de qualidade:
-- ✅ Remoção de **YouTube Shorts** (formato vertical)
-- ✅ Filtro de imagens corrompidas ou incompletas
-- ✅ Balanceamento entre categorias
-- ✅ Normalização de metadados
+Automatic quality pipeline:
+- ✅ Removal of **YouTube Shorts** (vertical format)
+- ✅ Filtering of corrupted or incomplete images
+- ✅ Class balancing across categories
+- ✅ Metadata normalization
 
 ---
 
-## 🎯 Treinamento
+## 🎯 Training
 
-### 🔹 Loss Function Multi-Task
+### 🔹 Multi-Task Loss Function
 
 ```python
 total_loss = classification_loss + regression_loss
 ```
 
-### 🔹 Estratégias Implementadas
+### 🔹 Implemented Strategies
 
-- **Transfer Learning:** Pesos pré-treinados da ImageNet
-- **Data Augmentation:** Rotação, flip, color jitter adaptativo
-- **Early Stopping:** Paciência de 5 épocas
-- **Checkpoint Automático:** Salva o melhor modelo baseado em validation loss
-- **Learning Rate Scheduling:** Redução adaptativa
+- **Transfer Learning:** ImageNet pre-trained weights
+- **Data Augmentation:** Rotation, flip, adaptive color jitter
+- **Early Stopping:** Patience of 5 epochs
+- **Automatic Checkpointing:** Saves the best model based on validation loss
+- **Learning Rate Scheduling:** Adaptive reduction
 
 ---
 
-## 📈 Resultados
+## 📈 Results
 
-O modelo final demonstrou capacidade de generalização robusta, superando desafios visuais complexos.
+The final model demonstrated robust generalization, overcoming complex visual challenges.
 
-### 🔹 Métricas de Classificação
+### 🔹 Classification Metrics
 
-| Métrica | Valor | Status |
+| Metric | Value | Status |
 |---------|-------|--------|
-| **Acurácia (Validação)** | **~75%** | 🟢 Bom |
-| **Generalização** | Alta | 🟢 Excelente |
+| **Accuracy (Validation)** | **~75%** | 🟢 Good |
+| **Generalization** | High | 🟢 Excellent |
 
-### 🔹 Análise Qualitativa
+### 🔹 Qualitative Analysis
 
-**Casos de Sucesso:**
+**Success Cases:**
 
-✅ **Thumbnail de Minecraft**
-- Predição: `Gaming` (97% de confiança)
-- Análise: Identificou corretamente elementos visuais característicos
+✅ **Minecraft Thumbnail**
+- Prediction: `Gaming` (97% confidence)
+- Analysis: Correctly identified characteristic visual elements
 
-✅ **Jogo de Futebol Real**
-- Predição: `Sports` (72% de confiança)
-- Análise: Superou a confusão visual com games de esporte (FIFA/PES)
+✅ **Real Football Match**
+- Prediction: `Sports` (72% confidence)
+- Analysis: Overcame the visual confusion with sports video games (FIFA/PES)
 
 ✅ **Tech Review**
-- Predição: `Tech` (85% de confiança)
-- Análise: Reconheceu padrões de thumbnails de tecnologia
+- Prediction: `Tech` (85% confidence)
+- Analysis: Recognized patterns typical of tech thumbnails
 
-**Desafios Identificados:**
+**Identified Challenges:**
 
-⚠️ **Esportes Eletrônicos vs. Gaming**
-- Thumbnails de e-sports podem confundir o modelo
-- Requer mais exemplos dessa categoria específica
+⚠️ **Esports vs. Gaming**
+- Esports thumbnails can confuse the model
+- Requires more examples of this specific category
 
-⚠️ **Music Videos com Performance ao Vivo**
-- Pode ser confundido com Sports em alguns casos
-- Necessita melhor separação de features
+⚠️ **Music Videos with Live Performances**
+- May be confused with Sports in some cases
+- Needs better feature separation
 
 ---
 
-## ⚙️ Como Executar
+## ⚙️ How to Run
 
-### 1️⃣ Clone o repositório
+### 1️⃣ Clone the repository
 
 ```bash
 git clone https://github.com/oalvarobraz/ThumbNet.git
 cd ThumbNet
 ```
 
-### 2️⃣ Instale as dependências
+### 2️⃣ Install the dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3️⃣ Configure a API do YouTube
+### 3️⃣ Configure the YouTube API
 
-Crie um arquivo `.env` na raiz do projeto:
+Create a `.env` file in the project root:
 
 ```bash
 YOUTUBE_API_KEY=sua_chave_aqui
 ```
 
-> **Obtenha sua chave:** [Google Cloud Console](https://console.cloud.google.com/) → YouTube Data API v3
+> **Get your key:** [Google Cloud Console](https://console.cloud.google.com/) → YouTube Data API v3
 
-### 4️⃣ Colete dados
+### 4️⃣ Collect data
 
-Para criar seu próprio dataset do zero:
+To build your own dataset from scratch:
 
 ```bash
 python src/data/downloader.py
 ```
 
-Isso baixará metadados e thumbnails de múltiplas regiões automaticamente.
+This will automatically download metadata and thumbnails from multiple regions.
 
-### 5️⃣ Treine o modelo
+### 5️⃣ Train the model
 
 ```bash
 python src/train.py
 ```
 
-### 6️⃣ Execute predições
+### 6️⃣ Run predictions
 
-**Testar uma imagem específica:**
+**Test a specific image:**
 
 ```bash
 python src/predict.py caminho/da/sua/thumbnail.jpg
 ```
 
-**Testar imagem aleatória dos samples:**
+**Test a random image from the samples:**
 
 ```bash
 python src/predict.py
@@ -291,7 +291,7 @@ python src/predict.py
 
 ---
 
-## 📦 Dependências Principais
+## 📦 Main Dependencies
 
 ```text
 # Deep Learning
@@ -318,9 +318,9 @@ seaborn>=0.12.0
 
 ---
 
-## 🧪 Exemplos de Predição
+## 🧪 Prediction Examples
 
-### Exemplo 1: Gaming
+### Example 1: Gaming
 
 ```
 🎯 Categoria Predita: Gaming
@@ -328,7 +328,7 @@ seaborn>=0.12.0
 👁️ Estimativa de Views: 1.2M
 ```
 
-### Exemplo 2: Sports
+### Example 2: Sports
 
 ```
 🎯 Categoria Predita: Sports
@@ -336,7 +336,7 @@ seaborn>=0.12.0
 👁️ Estimativa de Views: 850K
 ```
 
-### Exemplo 3: Tech
+### Example 3: Tech
 
 ```
 🎯 Categoria Predita: Tech
@@ -346,81 +346,81 @@ seaborn>=0.12.0
 
 ---
 
-## 🚀 Roadmap: Próximos Passos
+## 🚀 Roadmap: Next Steps
 
-### 🔹 1. Multimodalidade com OCR
+### 🔹 1. Multimodality with OCR
 
-- Implementar **Tesseract OCR** para extração de texto das thumbnails
-- Combinar features visuais + texto para melhor classificação
+- Implement **Tesseract OCR** to extract text from thumbnails
+- Combine visual + text features for better classification
 - Pipeline: Image Features + Text Embeddings → Fusion → Prediction
 
-### 🔹 2. Expansão do Dataset
+### 🔹 2. Dataset Expansion
 
-- Aumentar para **10.000+ imagens**
-- Adicionar mais categorias (Education, Entertainment, News)
-- Coletar mais exemplos de casos ambíguos (e-sports, performance ao vivo)
+- Grow to **10,000+ images**
+- Add more categories (Education, Entertainment, News)
+- Collect more examples of ambiguous cases (esports, live performances)
 
-### 🔹 3. API de Produção
+### 🔹 3. Production API
 
-- Implementar **FastAPI** para servir o modelo
-- Endpoint: `POST /predict` recebe thumbnail e retorna análise
-- Containerização com **Docker**
+- Implement **FastAPI** to serve the model
+- Endpoint: `POST /predict` receives a thumbnail and returns the analysis
+- Containerization with **Docker**
 
-### 🔹 4. Modelo de Clickbait Detection
+### 🔹 4. Clickbait Detection Model
 
-- Adicionar terceira cabeça para detectar thumbnails "clickbait"
-- Features: Texto exagerado, rostos com expressões extremas, cores saturadas
+- Add a third head to detect "clickbait" thumbnails
+- Features: Exaggerated text, faces with extreme expressions, saturated colors
 
-### 🔹 5. Fine-Tuning do Backbone
+### 🔹 5. Backbone Fine-Tuning
 
-- Descongelar camadas finais do ResNet18
-- Fine-tuning específico para thumbnails do YouTube
-- Experimentar com modelos maiores (ResNet50, EfficientNet)
-
----
-
-## ✅ Principais Aprendizados
-
-- **Multi-Task Learning:** Compartilhar representações visuais melhora eficiência e generalização
-- **Dataset Balanceado:** Coleta multi-região é essencial para evitar viés cultural
-- **Transfer Learning:** ResNet18 fornece base sólida mesmo para domínio específico (thumbnails)
-- **Desafios de Classificação:** Distinção entre categorias visualmente similares (esportes reais vs. digitais)
-- **Data Quality:** Limpeza automática de dados é crítica para performance do modelo
+- Unfreeze the final layers of ResNet18
+- Fine-tuning specific to YouTube thumbnails
+- Experiment with larger models (ResNet50, EfficientNet)
 
 ---
 
-## 🎯 Conclusão
+## ✅ Key Takeaways
 
-O **ThumbNet** demonstra com sucesso a aplicação de **Multi-Task Learning** em um problema real de visão computacional, alcançando **75% de acurácia** na classificação de thumbnails do YouTube.
-
-**Conquistas:**
-- ✅ Arquitetura multi-head funcional
-- ✅ Pipeline de coleta de dados multi-região
-- ✅ Generalização robusta entre diferentes estilos visuais
-- ✅ Capacidade de distinção entre categorias visualmente similares
-
-**Próximos Desafios:**
-- 🔄 Integrar OCR para multimodalidade (visual + texto)
-- 📊 Expandir dataset para 10K+ imagens
-- 🚀 Deploy como API em produção
-
-Este projeto serve como base para sistemas de **análise automática de conteúdo visual**, com aplicações em marketing digital, moderação de conteúdo e recomendação de vídeos.
+- **Multi-Task Learning:** Sharing visual representations improves efficiency and generalization
+- **Balanced Dataset:** Multi-region collection is essential to avoid cultural bias
+- **Transfer Learning:** ResNet18 provides a solid foundation even for a specific domain (thumbnails)
+- **Classification Challenges:** Distinguishing between visually similar categories (real vs. digital sports)
+- **Data Quality:** Automatic data cleaning is critical for model performance
 
 ---
 
-## 📌 Autor
+## 🎯 Conclusion
 
-Desenvolvido por **Álvaro Braz Cunha**.
+**ThumbNet** successfully demonstrates the application of **Multi-Task Learning** to a real-world computer vision problem, achieving **75% accuracy** in YouTube thumbnail classification.
+
+**Achievements:**
+- ✅ Working multi-head architecture
+- ✅ Multi-region data collection pipeline
+- ✅ Robust generalization across different visual styles
+- ✅ Ability to distinguish between visually similar categories
+
+**Next Challenges:**
+- 🔄 Integrate OCR for multimodality (visual + text)
+- 📊 Expand the dataset to 10K+ images
+- 🚀 Deploy as a production API
+
+This project serves as a foundation for **automatic visual content analysis** systems, with applications in digital marketing, content moderation and video recommendation.
+
+---
+
+## 📌 Author
+
+Developed by **Álvaro Braz Cunha**.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alvaro-braz-cunha)
 
-Projeto desenvolvido para fins de **estudo, pesquisa e portfólio profissional em Visão Computacional e Multi-Task Learning**.
+Project developed for **study, research and professional portfolio purposes in Computer Vision and Multi-Task Learning**.
 
 ---
 
-## 🙏 Agradecimentos
+## 🙏 Acknowledgments
 
-- **YouTube Data API v3:** Por fornecer acesso aos metadados
-- **PyTorch Community:** Por tutoriais sobre Multi-Task Learning
-- **Torchvision:** Por modelos pré-treinados de alta qualidade
-- **Comunidade Open Source:** Por compartilhar conhecimento sobre Computer Vision
+- **YouTube Data API v3:** For providing access to the metadata
+- **PyTorch Community:** For tutorials on Multi-Task Learning
+- **Torchvision:** For high-quality pre-trained models
+- **Open Source Community:** For sharing knowledge about Computer Vision
